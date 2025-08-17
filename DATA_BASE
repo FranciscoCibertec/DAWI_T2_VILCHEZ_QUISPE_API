@@ -1,0 +1,37 @@
+CREATE DATABASE DB2_VICHEZQUISPE;
+USE DB2_VICHEZQUISPE;
+
+-- Tabla equipo
+CREATE TABLE equipo (
+    cod_equipo INT PRIMARY KEY AUTO_INCREMENT,
+    nom_equipo VARCHAR(100) NOT NULL,
+    tipo_equipo VARCHAR(50) NOT NULL,
+    estado VARCHAR(20) NOT NULL DEFAULT 'DISPONIBLE'
+);
+
+-- Tabla reservacion
+CREATE TABLE reservacion (
+    num_reservacion INT PRIMARY KEY AUTO_INCREMENT,
+    fecha DATE NOT NULL,
+    hora_inicio TIME NOT NULL,
+    hora_fin TIME NOT NULL,
+    usuario VARCHAR(100) NOT NULL,
+    cod_equipo INT NOT NULL,
+    FOREIGN KEY (cod_equipo) REFERENCES equipo(cod_equipo)
+);
+
+-- Insertar datos de prueba en equipo
+INSERT INTO equipo (nom_equipo, tipo_equipo, estado) VALUES
+('Laptop Dell Inspiron 15', 'LAPTOP', 'DISPONIBLE'),
+('Proyector Epson X450', 'PROYECTOR', 'DISPONIBLE'),
+('Tablet Samsung Galaxy Tab S8', 'TABLETA', 'DISPONIBLE'),
+('Laptop HP Pavilion', 'LAPTOP', 'MANTENIMIENTO'),
+('Proyector BenQ MS550', 'PROYECTOR', 'DISPONIBLE');
+
+-- Insertar datos de prueba en reservacion
+INSERT INTO reservacion (fecha, hora_inicio, hora_fin, usuario, cod_equipo) VALUES
+('2025-08-16', '09:00:00', '11:00:00', 'juan.perez', 1),
+('2025-08-16', '14:00:00', '16:00:00', 'maria.garcia', 2),
+('2025-08-17', '10:00:00', '12:00:00', 'carlos.lopez', 3),
+('2025-08-17', '15:00:00', '17:00:00', 'ana.rodriguez', 1),
+('2025-08-18', '08:00:00', '10:00:00', 'luis.martinez', 2);
