@@ -1,0 +1,157 @@
+{
+	"info": {
+		"_postman_id": "7d6d0b23-b5a6-407e-a099-d9b6683b4e58",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15502536"
+	},
+	"item": [
+		{
+			"name": "listarReservaciones",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/reservaciones/listarReservaciones",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"reservaciones",
+						"listarReservaciones"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "obtenerReservacion",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/reservaciones/obtenerReservacion/4",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"reservaciones",
+						"obtenerReservacion",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "agregarReservacion",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"fecha\": \"2025-08-19\",\r\n\"horaInicio\": \"10:00:00\",\r\n\"horaFin\": \"12:00:00\",\r\n\"usuario\": \"pedro.sanchez\",\r\n\"equipo\": {\r\n            \"codEquipo\": 1\r\n        }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/reservaciones/agregarReservacion",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"reservaciones",
+						"agregarReservacion"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "eliminarReservacion",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"fecha\": \"2025-08-19\",\r\n\"horaInicio\": \"10:00:00\",\r\n\"horaFin\": \"12:00:00\",\r\n\"usuario\": \"pedro.sanchez\",\r\n\"equipo\": {\r\n            \"codEquipo\": 1\r\n        }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/reservaciones/eliminarReservacion/6",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"reservaciones",
+						"eliminarReservacion",
+						"6"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "consulta",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"fecha\": \"2025-08-19\",\r\n\"horaInicio\": \"10:00:00\",\r\n\"horaFin\": \"12:00:00\",\r\n\"usuario\": \"pedro.sanchez\",\r\n\"equipo\": {\r\n            \"codEquipo\": 1\r\n        }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/reservaciones/consulta?usuario=juan.perez&codEquipo=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"reservaciones",
+						"consulta"
+					],
+					"query": [
+						{
+							"key": "usuario",
+							"value": "juan.perez"
+						},
+						{
+							"key": "codEquipo",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
