@@ -1,0 +1,25 @@
+Pregunta 01
+La base de datos esta en el archivo DATA_BASE
+
+Pregunta 02
+Los endpoints se encuentran en el controlador "ReservacionController"
+•	listarReservaciones: GET http://localhost:8080/api/reservaciones/listarReservaciones
+•	obtenerReservacion: GET http://localhost:8080/api/reservaciones/obtenerReservacion/4
+•	agregarReservacion: POST http://localhost:8080/api/reservaciones/agregarReservacion
+                      Content-Type: application/json
+                      {
+                        "numReservacion": 0,
+                        "fecha": "2025-08-19",
+                        "horaInicio": "10:00:00",
+                        "horaFin": "12:00:00",
+                        "usuario": "pedro.sanchez",
+                        "equipo": {
+                                  "codEquipo": 1
+                                  }
+                      }
+•	eliminarReservacion: DELETE http://localhost:8080/api/reservaciones/eliminarReservacion/4
+
+Pregunta 03
+•	servicio de consulta que permita filtrar las reservas por usuario o por equipo.
+GET http://localhost:8080/api/reservaciones/consulta?usuario=juan.perez&codEquipo=1
+
